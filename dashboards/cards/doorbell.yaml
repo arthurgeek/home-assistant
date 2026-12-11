@@ -15,7 +15,7 @@ cameras:
         - 2-way-audio
     triggers:
       entities:
-        - binary_sensor.doorbell
+        - event.doorbell
 image:
   mode: camera
 live:
