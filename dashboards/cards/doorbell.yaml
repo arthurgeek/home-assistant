@@ -2,6 +2,10 @@ type: custom:advanced-camera-card
 cameras:
   - camera_entity: camera.doorbell
     live_provider: go2rtc
+    media:
+      type: folder
+      folders:
+        - camera.doorbell
     go2rtc:
       # Reached through Home Assistant's web proxy, so it works away from home.
       url: http://10.10.5.231:1984
@@ -16,6 +20,7 @@ cameras:
     triggers:
       entities:
         - event.doorbell
+folders: !include protect_event_folders.yaml
 image:
   mode: camera
 live:

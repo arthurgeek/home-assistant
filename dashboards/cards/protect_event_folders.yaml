@@ -1,0 +1,30 @@
+# UniFi Protect → camera → All Events → Last 24 Hours in Home Assistant Media.
+- id: camera.garage
+  type: ha
+  ha:
+    url: /media-browser/browser/app%2Cmedia-source%3A%2F%2Funifiprotect/directory%2Cmedia-source%3A%2F%2Funifiprotect%2F6a5bc637039a3d03e40003ec%3Abrowse%3A6acbd39703670503e40c51e7%3Aall%3Arecent%3A1
+    path: &protect_events
+      - parsers:
+          - type: startdate
+            regexp: '^\d{2}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}'
+            format: MM/dd/yy HH:mm:ss
+- id: camera.left_side
+  type: ha
+  ha:
+    url: /media-browser/browser/app%2Cmedia-source%3A%2F%2Funifiprotect/directory%2Cmedia-source%3A%2F%2Funifiprotect%2F6a5bc637039a3d03e40003ec%3Abrowse%3A6acd043e01c8fb03e4004099%3Aall%3Arecent%3A1
+    path: *protect_events
+- id: camera.right_side_corridor
+  type: ha
+  ha:
+    url: /media-browser/browser/app%2Cmedia-source%3A%2F%2Funifiprotect/directory%2Cmedia-source%3A%2F%2Funifiprotect%2F6a5bc637039a3d03e40003ec%3Abrowse%3A6aca6732032b0503e40a91e1%3Aall%3Arecent%3A1
+    path: *protect_events
+- id: camera.outdoor
+  type: ha
+  ha:
+    url: /media-browser/browser/app%2Cmedia-source%3A%2F%2Funifiprotect/directory%2Cmedia-source%3A%2F%2Funifiprotect%2F6a5bc637039a3d03e40003ec%3Abrowse%3A6b033d2600d02c03e405d00a%3Aall%3Arecent%3A1
+    path: *protect_events
+- id: camera.doorbell
+  type: ha
+  ha:
+    url: /media-browser/browser/app%2Cmedia-source%3A%2F%2Funifiprotect/directory%2Cmedia-source%3A%2F%2Funifiprotect%2F6a5bc637039a3d03e40003ec%3Abrowse%3A6a5bc15f00537c03e4005a01%3Aall%3Arecent%3A1
+    path: *protect_events
